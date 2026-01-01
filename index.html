@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Produits - Cache Redis</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      padding: 40px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .source {
+      margin-top: 20px;
+      font-weight: bold;
+    }
+    ul {
+      margin-top: 15px;
+      background: white;
+      padding: 20px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>📦 Liste des produits</h1>
+
+  <button onclick="loadProducts()">Charger les produits</button>
+
+  <div class="source" id="source"></div>
+  <ul id="products"></ul>
+
+  <script>
+    async function loadProducts() {
+      const res = await fetch("/products");
+      const data = await res.json();
+
+      document.getElementById("source").innerText =
+        "Source : " + data.source.toUpperCase();
+
+      const ul = document.getElementById("products");
+      ul.innerHTML = "";
+
+      data.data.forEach(p => {
+        const li = document.createElement("li");
+        li.textContent = `${p.name} - ${p.price} DT`;
+        ul.appendChild(li);
+      });
+    }
+  </script>
+
+</body>
+</html>
